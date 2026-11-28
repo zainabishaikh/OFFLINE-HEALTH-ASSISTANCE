@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="40" fill="#0f766e"/>
+  <rect x="16" y="16" width="160" height="160" rx="32" fill="url(#grad)" fill-opacity="0.3"/>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <!-- Medical Cross with Heartbeat -->
+  <rect x="80" y="44" width="32" height="104" rx="8" fill="#ffffff"/>
+  <rect x="44" y="80" width="104" height="32" rx="8" fill="#ffffff"/>
+  <path d="M60 96 L76 96 L86 78 L98 114 L108 90 L116 96 L132 96" fill="none" stroke="#0d9488" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

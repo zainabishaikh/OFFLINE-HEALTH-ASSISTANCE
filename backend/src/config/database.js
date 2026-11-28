@@ -20,7 +20,16 @@ const memoryStore = {
   followUps: new Map(),
   knowledgeArticles: new Map(),
   syncOperations: new Map(),
-  auditLogs: new Map()
+  auditLogs: new Map(),
+  // FHIR Interoperability Stores
+  fhirResourceMappings: new Map(),
+  fhirExchangeLogs: new Map(),
+  fhirValidationRecords: new Map(),
+  fhirConsentRecords: new Map(),
+  fhirDocuments: new Map(),
+  fhirImportJobs: new Map(),
+  fhirExportJobs: new Map(),
+  fhirServerConfigs: new Map()
 };
 
 export async function connectDatabase() {

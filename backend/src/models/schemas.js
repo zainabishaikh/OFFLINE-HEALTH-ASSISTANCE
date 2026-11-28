@@ -291,6 +291,127 @@ export const AuditLogSchema = new mongoose.Schema({
   details: String
 });
 
+// 16. FHIR Resource Mapping Schema
+export const FHIRResourceMappingSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  internalResourceId: { type: String, required: true, index: true },
+  internalResourceType: { type: String, required: true, index: true },
+  fhirResourceId: { type: String, required: true, unique: true, index: true },
+  fhirResourceType: { type: String, required: true, index: true },
+  fhirJson: { type: mongoose.Schema.Types.Mixed, required: true },
+  externalSystem: { type: String, default: 'OFFLINE-HEALTH-SYSTEM' },
+  sourceVersion: { type: Number, default: 1 },
+  mappingStatus: { type: String, enum: ['mapped', 'pending', 'conflict', 'verified'], default: 'mapped' },
+  verificationStatus: { type: String, enum: ['verified', 'provisional', 'unverified'], default: 'verified' },
+  deviceId: String,
+  createdAt: { type: Date, default: Date.now, index: true },
+  updatedAt: { type: Date, default: Date.now }
+}, { strict: false });
+
+// 17. FHIR Exchange Log Schema
+export const FHIRExchangeLogSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  exchangeId: { type: String, required: true, index: true },
+  direction: { type: String, enum: ['outbound', 'inbound'], required: true },
+  resourceType: { type: String, required: true },
+  resourceId: String,
+  destination: String,
+  operation: { type: String, required: true }, // read, create, update, batch, transaction, export, import
+  status: { type: String, enum: ['success', 'failed', 'queued', 'pending'], default: 'success' },
+  responseCode: Number,
+  details: mongoose.Schema.Types.Mixed,
+  errorMessage: String,
+  performedBy: String,
+  timestamp: { type: Date, default: Date.now, index: true }
+}, { strict: false });
+
+// 18. FHIR Validation Record Schema
+export const FHIRValidationRecordSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  resourceType: { type: String, required: true },
+  resourceId: { type: String, required: true },
+  status: { type: String, enum: ['valid', 'invalid', 'warning'], required: true },
+  errorCount: { type: Number, default: 0 },
+  warningCount: { type: Number, default: 0 },
+  issues: { type: Array, default: [] },
+  validatedAt: { type: Date, default: Date.now, index: true },
+  validatedBy: String
+}, { strict: false });
+
+// 19. FHIR Consent Record Schema
+export const FHIRConsentRecordSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  patientId: { type: String, required: true, index: true },
+  fhirPatientId: { type: String, required: true },
+  consentStatus: { type: String, enum: ['active', 'rejected', 'inactive', 'revoked'], default: 'active' },
+  scope: { type: String, default: 'patient-privacy' },
+  permittedCategories: { type: [String], default: ['all'] },
+  purposeOfSharing: { type: String, default: 'Treatment and Continuity of Care' },
+  recipient: { type: String, default: 'All Licensed Healthcare Providers' },
+  consentDate: { type: String, required: true },
+  expiryDate: String,
+  revocationDate: String,
+  revokedBy: String,
+  notes: String,
+  fhirConsentJson: mongoose.Schema.Types.Mixed,
+  createdAt: { type: Date, default: Date.now, index: true },
+  updatedAt: { type: Date, default: Date.now }
+}, { strict: false });
+
+// 20. FHIR Document Schema
+export const FHIRDocumentSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  patientId: { type: String, required: true, index: true },
+  documentTitle: { type: String, required: true },
+  documentType: { type: String, default: 'clinical-summary' },
+  mimeType: { type: String, default: 'application/pdf' },
+  fileSize: Number,
+  fileUrl: String,
+  author: String,
+  createdDate: String,
+  fhirDocRefJson: mongoose.Schema.Types.Mixed,
+  createdAt: { type: Date, default: Date.now, index: true }
+}, { strict: false });
+
+// 21. FHIR Import Job Schema
+export const FHIRImportJobSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  fileName: String,
+  totalRecords: { type: Number, default: 0 },
+  importedCount: { type: Number, default: 0 },
+  duplicateCount: { type: Number, default: 0 },
+  failedCount: { type: Number, default: 0 },
+  status: { type: String, default: 'completed' },
+  results: mongoose.Schema.Types.Mixed,
+  importedBy: String,
+  createdAt: { type: Date, default: Date.now, index: true }
+}, { strict: false });
+
+// 22. FHIR Export Job Schema
+export const FHIRExportJobSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  patientId: String,
+  exportType: String, // single, bundle, population
+  format: { type: String, default: 'FHIR JSON R4' },
+  resourceCount: { type: Number, default: 0 },
+  exportedBy: String,
+  createdAt: { type: Date, default: Date.now, index: true }
+}, { strict: false });
+
+// 23. FHIR Server Configuration Schema
+export const FHIRServerConfigSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  serverName: { type: String, default: 'HAPI FHIR R4 Public Test Server' },
+  baseUrl: { type: String, default: 'https://hapi.fhir.org/baseR4' },
+  authType: { type: String, default: 'none' },
+  authToken: String,
+  timeoutMs: { type: Number, default: 10000 },
+  isActive: { type: Boolean, default: true },
+  lastPing: String,
+  lastStatus: String,
+  createdAt: { type: Date, default: Date.now }
+}, { strict: false });
+
 /**
  * Universal Model Wrapper Factory:
  * Delivers identical Mongoose document interface whether backed by Mongoose or embedded store.
@@ -427,5 +548,14 @@ export const Models = {
   FollowUp: createModelWrapper('FollowUp', FollowUpSchema, 'followUps'),
   KnowledgeArticle: createModelWrapper('KnowledgeArticle', KnowledgeArticleSchema, 'knowledgeArticles'),
   SyncOperation: createModelWrapper('SyncOperation', SyncOperationSchema, 'syncOperations'),
-  AuditLog: createModelWrapper('AuditLog', AuditLogSchema, 'auditLogs')
+  AuditLog: createModelWrapper('AuditLog', AuditLogSchema, 'auditLogs'),
+  // FHIR Interoperability Models
+  FHIRResourceMapping: createModelWrapper('FHIRResourceMapping', FHIRResourceMappingSchema, 'fhirResourceMappings'),
+  FHIRExchangeLog: createModelWrapper('FHIRExchangeLog', FHIRExchangeLogSchema, 'fhirExchangeLogs'),
+  FHIRValidationRecord: createModelWrapper('FHIRValidationRecord', FHIRValidationRecordSchema, 'fhirValidationRecords'),
+  FHIRConsentRecord: createModelWrapper('FHIRConsentRecord', FHIRConsentRecordSchema, 'fhirConsentRecords'),
+  FHIRDocument: createModelWrapper('FHIRDocument', FHIRDocumentSchema, 'fhirDocuments'),
+  FHIRImportJob: createModelWrapper('FHIRImportJob', FHIRImportJobSchema, 'fhirImportJobs'),
+  FHIRExportJob: createModelWrapper('FHIRExportJob', FHIRExportJobSchema, 'fhirExportJobs'),
+  FHIRServerConfig: createModelWrapper('FHIRServerConfig', FHIRServerConfigSchema, 'fhirServerConfigs')
 };

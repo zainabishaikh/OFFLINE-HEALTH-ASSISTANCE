@@ -11,7 +11,8 @@ import { runAssessmentTestSuite } from '../utils/assessmentTestSuite';
 import {
   Activity,
   PlusCircle,
-Search,
+  PlayCircle,
+  Search,
   Filter,
   Calendar,
   AlertTriangle,

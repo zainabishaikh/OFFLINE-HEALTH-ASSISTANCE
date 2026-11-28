@@ -24,7 +24,8 @@ import {
   FileText,
   X,
 CheckCircle,
-  XCircle
+  XCircle,
+  PlayCircle
 } from 'lucide-react';
 
 export default function SyncCenter() {

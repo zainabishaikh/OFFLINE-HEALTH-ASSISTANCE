@@ -40,6 +40,7 @@ export default function Chronic() {
 
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [testResults, setTestResults] = useState(null);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');

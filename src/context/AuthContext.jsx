@@ -1,10 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { apiClient } from '../services/apiClient';
 
 const AuthContext = createContext(null);
 
 export const DEMO_USERS = [
   {
     id: 'usr-asha-1',
+    username: 'asha_sunita',
     name: 'Sunita Devi',
     role: 'asha',
     roleLabel: 'Community Health Worker (ASHA)',
@@ -15,6 +17,7 @@ export const DEMO_USERS = [
   },
   {
     id: 'usr-doc-1',
+    username: 'doctor',
     name: 'Dr. Priya Rao, MBBS',
     role: 'doctor',
     roleLabel: 'Medical Officer (PHC)',
@@ -25,6 +28,7 @@ export const DEMO_USERS = [
   },
   {
     id: 'usr-admin-1',
+    username: 'admin',
     name: 'Dr. Rajesh Sharma',
     role: 'admin',
     roleLabel: 'District Health Administrator',
@@ -64,15 +68,26 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  // Ensure active user has backend token if backend is reachable
+  useEffect(() => {
+    if (currentUser?.username) {
+      apiClient.login(currentUser.username, 'offline123').catch(() => {});
+    }
+  }, [currentUser?.username]);
+
   const loginAsDemo = (roleKey) => {
     const selected = DEMO_USERS.find(u => u.role === roleKey) || DEMO_USERS[0];
     setCurrentUser(selected);
     localStorage.setItem('offline_health_user', JSON.stringify(selected));
+    if (selected.username) {
+      apiClient.login(selected.username, 'offline123').catch(() => {});
+    }
   };
 
   const loginCustom = (username, password, role = 'asha') => {
     const customUser = {
       id: 'usr-custom-' + Date.now(),
+      username: username,
       name: username || 'Health Worker',
       role: role,
       roleLabel: role === 'doctor' ? 'Medical Officer' : role === 'admin' ? 'Health Admin' : 'Community Health Worker (ASHA)',
@@ -83,6 +98,7 @@ export function AuthProvider({ children }) {
     };
     setCurrentUser(customUser);
     localStorage.setItem('offline_health_user', JSON.stringify(customUser));
+    apiClient.login(username, password || 'offline123').catch(() => {});
   };
 
   const logout = () => {

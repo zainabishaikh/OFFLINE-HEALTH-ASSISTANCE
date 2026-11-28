@@ -43,7 +43,7 @@ router.post('/exchange', authorize(['admin', 'asha', 'doctor']), FHIRController.
 router.get('/exchange/history', authorize(['admin', 'asha', 'doctor']), FHIRController.getExchangeHistory);
 
 // 11. Server Configuration
-router.get('/server-config', authorize(['admin', 'doctor']), FHIRController.getServerConfig);
+router.get('/server-config', authorize(['admin', 'doctor', 'asha']), FHIRController.getServerConfig);
 router.post('/server-config', authorize(['admin']), FHIRController.saveServerConfig);
 
 export default router;

@@ -21,7 +21,8 @@ import {
   Wifi,
   WifiOff,
   Cross,
-  Bot
+  Bot,
+  FileSearch
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, setIsOpen }) {
@@ -57,6 +58,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
       group: t('nav.knowledgeAnalytics'),
       items: [
         { name: t('nav.assistant'), path: '/assistant', icon: Bot, tag: 'Offline AI' },
+        { name: t('nav.documentAnalysis'), path: '/document-analysis', icon: FileSearch, tag: 'OCR AI' },
         { name: t('nav.knowledge'), path: '/knowledge', icon: BookOpen, tag: 'Offline' },
         { name: t('nav.reports'), path: '/reports', icon: FileBarChart2 },
         { name: t('nav.sync'), path: '/sync', icon: RefreshCw, badge: counts.pendingSync > 0 ? `${counts.pendingSync} Pending` : 'Up to Date', badgeClass: counts.pendingSync > 0 ? 'bg-amber-100 text-amber-800 font-semibold' : 'bg-emerald-50 text-emerald-700' },

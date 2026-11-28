@@ -19,6 +19,7 @@ const memoryStore = {
   referrals: new Map(),
   followUps: new Map(),
   knowledgeArticles: new Map(),
+  documentAnalyses: new Map(),
   syncOperations: new Map(),
   auditLogs: new Map()
 };

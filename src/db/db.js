@@ -49,6 +49,13 @@ export class OfflineHealthDB extends Dexie {
     }).upgrade(tx => {
       console.log('[DB] Upgraded to OfflineHealthDB v3 with AI Assistant stores.');
     });
+
+    // Version 4: AI Medical Document Analysis store (inherits v3 stores)
+    this.version(4).stores({
+      documentAnalyses: 'id, patientId, documentType, riskLevel, syncStatus, isDeleted, version, createdAt, updatedAt, deviceId'
+    }).upgrade(() => {
+      console.log('[DB] Upgraded to OfflineHealthDB v4 with AI Document Analysis store.');
+    });
   }
 }
 

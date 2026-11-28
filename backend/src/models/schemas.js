@@ -291,6 +291,30 @@ export const AuditLogSchema = new mongoose.Schema({
   details: String
 });
 
+// 16. AI Document Analysis Schema
+export const DocumentAnalysisSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  patientId: { type: String, index: true },
+  patientName: String,
+  documentType: { type: String, default: 'lab_report', index: true },
+  fileName: String,
+  rawText: String,
+  findings: [mongoose.Schema.Types.Mixed],
+  medications: [String],
+  riskLevel: { type: String, enum: ['normal', 'warning', 'critical'], default: 'normal', index: true },
+  summary: String,
+  recommendations: [String],
+  analyzedMode: String,
+  language: { type: String, default: 'en' },
+  analyzedBy: String,
+  facilityId: { type: String, index: true },
+  isDeleted: { type: Boolean, default: false },
+  version: { type: Number, default: 1 },
+  deviceId: String,
+  createdAt: { type: String },
+  updatedAt: { type: String }
+});
+
 /**
  * Universal Model Wrapper Factory:
  * Delivers identical Mongoose document interface whether backed by Mongoose or embedded store.
@@ -426,6 +450,7 @@ export const Models = {
   Referral: createModelWrapper('Referral', ReferralSchema, 'referrals'),
   FollowUp: createModelWrapper('FollowUp', FollowUpSchema, 'followUps'),
   KnowledgeArticle: createModelWrapper('KnowledgeArticle', KnowledgeArticleSchema, 'knowledgeArticles'),
+  DocumentAnalysis: createModelWrapper('DocumentAnalysis', DocumentAnalysisSchema, 'documentAnalyses'),
   SyncOperation: createModelWrapper('SyncOperation', SyncOperationSchema, 'syncOperations'),
   AuditLog: createModelWrapper('AuditLog', AuditLogSchema, 'auditLogs')
 };

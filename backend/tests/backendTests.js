@@ -298,6 +298,23 @@ async function runTests() {
   const foreignAccessRes = await request('GET', `/api/patients/${otherPatient.id}`, null, { authorization: `Bearer ${ashaToken}` });
   assert('TEST-20', 'Facility-Level Clinical Data Isolation', foreignAccessRes.status === 403, 'Correctly denied access with 403: Patient belongs to another facility');
 
+  // TEST 21: AI Document Analysis Endpoint (Auth + Clinical Analysis)
+  const docUnauthRes = await request('POST', '/api/documents/analyze', { text: 'Hb: 6.5 g/dL' });
+  const docAuthRes = await request('POST', '/api/documents/analyze', {
+    text: 'Hb: 6.5 g/dL, BP: 155/98 mmHg',
+    documentType: 'lab_report',
+    language: 'en',
+    findings: [
+      { key: 'hemoglobin', label: 'Hemoglobin (Hb)', value: '6.5', unit: 'g/dL', status: 'critical', note: 'Severe Anemia' }
+    ]
+  }, { authorization: `Bearer ${ashaToken}` });
+  assert(
+    'TEST-21',
+    'AI Document Analysis API (POST /api/documents/analyze)',
+    docUnauthRes.status === 401 && docAuthRes.status === 200 && docAuthRes.body.success === true && Boolean(docAuthRes.body.analysis?.summary),
+    `Returned summary via ${docAuthRes.body.analysis?.provider}`
+  );
+
   if (server) server.close();
 
   console.log('===============================================================');

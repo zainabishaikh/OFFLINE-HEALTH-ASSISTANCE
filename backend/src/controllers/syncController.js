@@ -219,13 +219,14 @@ export const SyncController = {
         filter.facilityId = facilityId;
       }
 
-      const [patients, assessments, maternal, child, referrals, followUps] = await Promise.all([
+      const [patients, assessments, maternal, child, referrals, followUps, documentAnalyses] = await Promise.all([
         Models.Patient.find(filter),
         Models.HealthAssessment.find(filter),
         Models.MaternalRecord.find(filter),
         Models.ChildRecord.find(filter),
         Models.Referral.find(filter),
-        Models.FollowUp.find(filter)
+        Models.FollowUp.find(filter),
+        Models.DocumentAnalysis.find(filter)
       ]);
 
       const changes = [
@@ -234,7 +235,8 @@ export const SyncController = {
         ...maternal.map(m => ({ entity: 'maternalRecords', data: m })),
         ...child.map(c => ({ entity: 'childRecords', data: c })),
         ...referrals.map(r => ({ entity: 'referrals', data: r })),
-        ...followUps.map(f => ({ entity: 'followUps', data: f }))
+        ...followUps.map(f => ({ entity: 'followUps', data: f })),
+        ...documentAnalyses.map(d => ({ entity: 'documentAnalyses', data: d }))
       ];
 
       res.json({
@@ -264,7 +266,8 @@ function capitalize(s) {
     chronicConditions: 'ChronicCondition',
     referrals: 'Referral',
     followUps: 'FollowUp',
-    knowledgeArticles: 'KnowledgeArticle'
+    knowledgeArticles: 'KnowledgeArticle',
+    documentAnalyses: 'DocumentAnalysis'
   };
   return map[s] || (s.charAt(0).toUpperCase() + s.slice(1).replace(/s$/, ''));
 }

@@ -14,6 +14,7 @@ import Chronic from './pages/Chronic';
 import Referrals from './pages/Referrals';
 import FollowUps from './pages/FollowUps';
 import Reports from './pages/Reports';
+import DocumentAnalysis from './pages/DocumentAnalysis';
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="referrals" element={<Referrals />} />
         <Route path="follow-ups" element={<FollowUps />} />
         <Route path="reports" element={<Reports />} />
+        <Route path="document-analysis" element={<DocumentAnalysis />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

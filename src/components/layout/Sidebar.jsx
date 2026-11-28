@@ -21,7 +21,8 @@ import {
   Wifi,
   WifiOff,
   Cross,
-  Bot
+  Bot,
+  Layers
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, setIsOpen }) {
@@ -51,6 +52,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
       items: [
         { name: t('nav.referrals'), path: '/referrals', icon: Share2, badge: '3 Urgent' },
         { name: t('nav.followups'), path: '/follow-ups', icon: CalendarClock, badge: '6 Today' },
+        { name: t('nav.fhir'), path: '/fhir', icon: Layers, tag: 'FHIR R4' },
       ]
     },
     {

@@ -19,7 +19,8 @@
     "assistant": "AI Health Assistant",
     "knowledge": "Medical Knowledge Centre",
     "reports": "Reports & Analytics",
-    "sync": "Synchronization Centre"
+    "sync": "Synchronization Centre",
+    "fhir": "FHIR Interoperability"
   },
   "status": {
     "online": "Network Connected",

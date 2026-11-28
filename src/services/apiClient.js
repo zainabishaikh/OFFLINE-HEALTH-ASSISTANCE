@@ -108,7 +108,8 @@ class ApiClient {
           headers,
           signal: options.signal || AbortSignal.timeout(8000)
         });
-      } catch {
+      } catch (proxyErr) {
+        // Proxy unreachable — try direct backend (works when CORS allows all localhost ports)
         fetchUrl = `http://127.0.0.1:5000/api${path.startsWith('/') ? path : '/' + path}`;
         res = await fetch(fetchUrl, {
           ...options,

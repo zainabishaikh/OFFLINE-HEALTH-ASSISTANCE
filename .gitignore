@@ -17,6 +17,7 @@ backend/.env
 # Local Vite and cache directories
 .vite
 backend/.cache
+backend/uploads/
 
 # Logs
 logs

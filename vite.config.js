@@ -6,12 +6,18 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    strictPort: false,  // allow fallback to next available port
     host: true,
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:5000',
         changeOrigin: true,
-        secure: false
+        secure: false,
+        configure: (proxy, _options) => {
+          proxy.on('error', (err) => {
+            console.warn('[Vite Proxy] Backend unreachable:', err.message);
+          });
+        }
       }
     }
   }

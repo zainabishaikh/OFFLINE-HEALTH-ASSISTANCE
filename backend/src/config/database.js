@@ -20,7 +20,15 @@ const memoryStore = {
   followUps: new Map(),
   knowledgeArticles: new Map(),
   syncOperations: new Map(),
-  auditLogs: new Map()
+  auditLogs: new Map(),
+  // Telemedicine collections
+  consultations: new Map(),
+  consultationMessages: new Map(),
+  consultationAttachments: new Map(),
+  consultationStatusHistory: new Map(),
+  consultationSyncLogs: new Map(),
+  videoSessions: new Map(),
+  telemedicineSettings: new Map()
 };
 
 export async function connectDatabase() {

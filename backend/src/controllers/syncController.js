@@ -264,7 +264,11 @@ function capitalize(s) {
     chronicConditions: 'ChronicCondition',
     referrals: 'Referral',
     followUps: 'FollowUp',
-    knowledgeArticles: 'KnowledgeArticle'
+    knowledgeArticles: 'KnowledgeArticle',
+    telemedicineConsultations: 'Consultation',
+    consultations: 'Consultation',
+    telemedicineMessages: 'ConsultationMessage',
+    consultationMessages: 'ConsultationMessage'
   };
   return map[s] || (s.charAt(0).toUpperCase() + s.slice(1).replace(/s$/, ''));
 }

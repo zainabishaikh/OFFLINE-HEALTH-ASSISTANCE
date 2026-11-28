@@ -21,7 +21,15 @@ import {
   Wifi,
   WifiOff,
   Cross,
-  Bot
+  Bot,
+  Video,
+  PlusCircle,
+  ClipboardList,
+  MessageSquare,
+  FolderLock,
+  History,
+  CloudUpload,
+  Settings
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, setIsOpen }) {
@@ -51,6 +59,22 @@ export default function Sidebar({ isOpen, setIsOpen }) {
       items: [
         { name: t('nav.referrals'), path: '/referrals', icon: Share2, badge: '3 Urgent' },
         { name: t('nav.followups'), path: '/follow-ups', icon: CalendarClock, badge: '6 Today' },
+      ]
+    },
+    {
+      group: 'Telemedicine',
+      items: [
+        { name: 'Telemedicine Dashboard', path: '/telemedicine', icon: Video },
+        { name: 'New Consultation', path: '/telemedicine/new', icon: PlusCircle },
+        { name: 'Consultation Requests', path: '/telemedicine/requests', icon: ClipboardList },
+        ...(['doctor', 'admin'].includes(currentUser?.role)
+          ? [{ name: 'Doctor Workspace', path: '/telemedicine/doctor', icon: Stethoscope, tag: 'MD' }]
+          : []),
+        { name: 'Consultation Messages', path: '/telemedicine/messages', icon: MessageSquare },
+        { name: 'Medical Document Sharing', path: '/telemedicine/documents', icon: FolderLock },
+        { name: 'Consultation History', path: '/telemedicine/history', icon: History },
+        { name: 'Offline Queue', path: '/telemedicine/offline-queue', icon: CloudUpload },
+        { name: 'Telemedicine Settings', path: '/telemedicine/settings', icon: Settings },
       ]
     },
     {

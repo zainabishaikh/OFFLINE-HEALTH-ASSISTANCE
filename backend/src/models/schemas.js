@@ -291,6 +291,199 @@ export const AuditLogSchema = new mongoose.Schema({
   details: String
 });
 
+// 16. Telemedicine Consultation Schema
+export const ConsultationSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  consultationId: { type: String, required: true, unique: true, index: true },
+  patientId: { type: String, required: true, index: true },
+  requestedBy: { type: String, required: true, index: true },
+  requestedByName: String,
+  assignedDoctorId: { type: String, index: true },
+  assignedDoctorName: String,
+  assignedFacilityId: { type: String, required: true, index: true },
+  category: {
+    type: String,
+    enum: ['general', 'maternal', 'child', 'chronic', 'assessment_review', 'referral', 'other'],
+    default: 'general',
+    index: true
+  },
+  chiefComplaint: { type: String, required: true },
+  symptoms: { type: [String], default: [] },
+  symptomDuration: String,
+  medicalHistoryReference: String,
+  existingConditions: { type: [String], default: [] },
+  currentObservations: { type: mongoose.Schema.Types.Mixed, default: {} },
+  assessmentReferences: { type: [String], default: [] },
+  maternalReferences: { type: [String], default: [] },
+  childReferences: { type: [String], default: [] },
+  referralReferences: { type: [String], default: [] },
+  priority: {
+    type: String,
+    enum: ['routine', 'priority_review', 'urgent_clinical_review'],
+    default: 'routine',
+    index: true
+  },
+  warningSignsDetected: { type: [String], default: [] },
+  emergencyEscalationAck: { type: Boolean, default: false },
+  preferredDoctorOrFacility: String,
+  requestedConsultationDate: String,
+  additionalNotes: String,
+  status: {
+    type: String,
+    enum: [
+      'draft',
+      'queued_offline',
+      'submitted',
+      'awaiting_doctor',
+      'accepted',
+      'in_progress',
+      'response_available',
+      'completed',
+      'cancelled',
+      'failed_submission',
+      'rejected'
+    ],
+    default: 'submitted',
+    index: true
+  },
+  doctorResponse: String,
+  followUpRecommendations: String,
+  recommendedFollowUpDate: String,
+  rejectionReason: String,
+  createdReferralId: String,
+  syncStatus: { type: String, default: 'synced' },
+  idempotencyKey: { type: String, index: true },
+  operationId: String,
+  version: { type: Number, default: 1 },
+  deviceId: String,
+  requestedAt: { type: Date, default: Date.now, index: true },
+  submittedAt: { type: Date, index: true },
+  respondedAt: Date,
+  completedAt: Date,
+  createdAt: { type: Date, default: Date.now, index: true },
+  updatedAt: { type: Date, default: Date.now, index: true }
+}, { strict: false });
+
+// 17. Consultation Message Schema
+export const ConsultationMessageSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  messageId: { type: String, required: true, unique: true, index: true },
+  consultationId: { type: String, required: true, index: true },
+  senderId: { type: String, required: true, index: true },
+  senderName: String,
+  senderRole: { type: String, enum: ['asha', 'doctor', 'admin', 'system'], default: 'asha' },
+  messageType: { type: String, enum: ['text', 'audio', 'document', 'system'], default: 'text' },
+  content: String,
+  attachmentReferences: { type: [String], default: [] },
+  audioDurationSec: Number,
+  sentAt: { type: Date, default: Date.now, index: true },
+  deliveryStatus: {
+    type: String,
+    enum: ['pending_offline', 'sent', 'delivered', 'read', 'failed'],
+    default: 'sent'
+  },
+  readAt: Date,
+  isImmutable: { type: Boolean, default: true },
+  auditCorrection: { type: mongoose.Schema.Types.Mixed, default: null },
+  idempotencyKey: { type: String, index: true },
+  facilityId: { type: String, index: true },
+  createdAt: { type: Date, default: Date.now, index: true },
+  updatedAt: { type: Date, default: Date.now }
+});
+
+// 18. Consultation Attachment Schema
+export const ConsultationAttachmentSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  attachmentId: { type: String, required: true, unique: true, index: true },
+  consultationId: { type: String, required: true, index: true },
+  messageId: { type: String, index: true },
+  patientId: { type: String, required: true, index: true },
+  uploadedBy: { type: String, required: true },
+  uploadedByName: String,
+  uploadedByRole: String,
+  fileName: { type: String, required: true },
+  mimeType: { type: String, required: true },
+  fileSize: { type: Number, required: true },
+  category: {
+    type: String,
+    enum: ['medical_report', 'lab_result', 'prescription', 'clinical_photo', 'audio_note', 'other'],
+    default: 'medical_report'
+  },
+  storagePath: { type: String, required: true },
+  checksum: String,
+  facilityId: { type: String, required: true, index: true },
+  createdAt: { type: Date, default: Date.now, index: true }
+});
+
+// 19. Consultation Status History Schema
+export const ConsultationStatusHistorySchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  consultationId: { type: String, required: true, index: true },
+  fromStatus: String,
+  toStatus: { type: String, required: true },
+  changedBy: String,
+  changedByName: String,
+  changedByRole: String,
+  reason: String,
+  facilityId: String,
+  timestamp: { type: Date, default: Date.now, index: true }
+});
+
+// 20. Consultation Sync Log Schema
+export const ConsultationSyncLogSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  operationId: { type: String, required: true, index: true },
+  idempotencyKey: { type: String, required: true, index: true },
+  entity: { type: String, required: true },
+  entityId: { type: String, required: true, index: true },
+  status: { type: String, enum: ['success', 'failed', 'conflict', 'duplicate_prevented'], required: true },
+  retryCount: { type: Number, default: 0 },
+  errorMessage: String,
+  facilityId: String,
+  performedBy: String,
+  syncedAt: { type: Date, default: Date.now, index: true }
+});
+
+// 21. Video Session Schema
+export const VideoSessionSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  sessionId: { type: String, required: true, unique: true, index: true },
+  consultationId: { type: String, required: true, index: true },
+  patientId: { type: String, required: true, index: true },
+  initiatedBy: { type: String, required: true },
+  initiatedByName: String,
+  doctorId: String,
+  doctorName: String,
+  facilityId: { type: String, required: true, index: true },
+  status: {
+    type: String,
+    enum: ['ringing', 'active', 'ended', 'rejected', 'failed'],
+    default: 'ringing',
+    index: true
+  },
+  startedAt: { type: Date, default: Date.now },
+  answeredAt: Date,
+  endedAt: Date,
+  durationSec: { type: Number, default: 0 },
+  endReason: String,
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now }
+});
+
+// 22. Telemedicine Settings Schema
+export const TelemedicineSettingsSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  facilityId: { type: String, required: true, index: true },
+  autoSyncEnabled: { type: Boolean, default: true },
+  maxRetryAttempts: { type: Number, default: 5 },
+  allowAudioMessages: { type: Boolean, default: true },
+  allowVideoConsultations: { type: Boolean, default: true },
+  maxAttachmentSizeMb: { type: Number, default: 10 },
+  urgentEscalationThresholdMinutes: { type: Number, default: 30 },
+  updatedBy: String,
+  updatedAt: { type: Date, default: Date.now }
+});
+
 /**
  * Universal Model Wrapper Factory:
  * Delivers identical Mongoose document interface whether backed by Mongoose or embedded store.
@@ -427,5 +620,12 @@ export const Models = {
   FollowUp: createModelWrapper('FollowUp', FollowUpSchema, 'followUps'),
   KnowledgeArticle: createModelWrapper('KnowledgeArticle', KnowledgeArticleSchema, 'knowledgeArticles'),
   SyncOperation: createModelWrapper('SyncOperation', SyncOperationSchema, 'syncOperations'),
-  AuditLog: createModelWrapper('AuditLog', AuditLogSchema, 'auditLogs')
+  AuditLog: createModelWrapper('AuditLog', AuditLogSchema, 'auditLogs'),
+  Consultation: createModelWrapper('Consultation', ConsultationSchema, 'consultations'),
+  ConsultationMessage: createModelWrapper('ConsultationMessage', ConsultationMessageSchema, 'consultationMessages'),
+  ConsultationAttachment: createModelWrapper('ConsultationAttachment', ConsultationAttachmentSchema, 'consultationAttachments'),
+  ConsultationStatusHistory: createModelWrapper('ConsultationStatusHistory', ConsultationStatusHistorySchema, 'consultationStatusHistory'),
+  ConsultationSyncLog: createModelWrapper('ConsultationSyncLog', ConsultationSyncLogSchema, 'consultationSyncLogs'),
+  VideoSession: createModelWrapper('VideoSession', VideoSessionSchema, 'videoSessions'),
+  TelemedicineSettings: createModelWrapper('TelemedicineSettings', TelemedicineSettingsSchema, 'telemedicineSettings')
 };

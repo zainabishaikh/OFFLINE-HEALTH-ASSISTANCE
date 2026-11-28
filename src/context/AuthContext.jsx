@@ -1,13 +1,16 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { apiClient } from '../services/apiClient';
 
 const AuthContext = createContext(null);
 
 export const DEMO_USERS = [
   {
     id: 'usr-asha-1',
+    username: 'asha_sunita',
     name: 'Sunita Devi',
     role: 'asha',
     roleLabel: 'Community Health Worker (ASHA)',
+    facilityId: 'FAC-RAMPUR-PHC',
     village: 'Rampur Village Sub-Centre',
     district: 'Mandya District',
     avatar: 'SD',
@@ -15,9 +18,11 @@ export const DEMO_USERS = [
   },
   {
     id: 'usr-doc-1',
+    username: 'doctor',
     name: 'Dr. Priya Rao, MBBS',
     role: 'doctor',
     roleLabel: 'Medical Officer (PHC)',
+    facilityId: 'FAC-RAMPUR-PHC',
     village: 'Rampur Primary Health Centre',
     district: 'Mandya District',
     avatar: 'PR',
@@ -25,9 +30,11 @@ export const DEMO_USERS = [
   },
   {
     id: 'usr-admin-1',
+    username: 'admin',
     name: 'Dr. Rajesh Sharma',
     role: 'admin',
     roleLabel: 'District Health Administrator',
+    facilityId: 'FAC-RAMPUR-PHC',
     village: 'District Health Directorate',
     district: 'District HQ',
     avatar: 'RS',
@@ -68,6 +75,9 @@ export function AuthProvider({ children }) {
     const selected = DEMO_USERS.find(u => u.role === roleKey) || DEMO_USERS[0];
     setCurrentUser(selected);
     localStorage.setItem('offline_health_user', JSON.stringify(selected));
+    if (navigator.onLine && selected.username) {
+      apiClient.login(selected.username, 'offline123').catch(() => {});
+    }
   };
 
   const loginCustom = (username, password, role = 'asha') => {

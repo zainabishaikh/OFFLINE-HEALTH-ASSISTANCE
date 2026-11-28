@@ -49,6 +49,41 @@ export class OfflineHealthDB extends Dexie {
     }).upgrade(tx => {
       console.log('[DB] Upgraded to OfflineHealthDB v3 with AI Assistant stores.');
     });
+
+    // Version 4: Offline Telemedicine Store-and-Forward Consultation Module
+    this.version(4).stores({
+      users: 'id, username, role, village, district, createdAt',
+      patients: 'id, patientId, name, gender, age, contactNumber, abhaId, villageHamlet, bloodGroup, riskLevel, category, syncStatus, isDeleted, version, createdAt, updatedAt, deviceId',
+      healthAssessments: 'id, patientId, systolicBp, diastolicBp, pulse, spo2, bloodGlucose, assessedBy, syncStatus, version, createdAt, deviceId',
+      maternalRecords: 'id, patientId, lmp, edd, trimester, status, syncStatus, version, createdAt, deviceId',
+      antenatalVisits: 'id, patientId, maternalRecordId, visitNumber, systolicBp, diastolicBp, weightKg, syncStatus, version, createdAt, deviceId',
+      childRecords: 'id, patientId, motherId, birthWeight, syncStatus, version, createdAt, deviceId',
+      growthRecords: 'id, childId, patientId, ageMonths, weightKg, heightCm, muacCm, syncStatus, version, createdAt, deviceId',
+      immunizations: 'id, childId, patientId, vaccineName, status, dueDate, syncStatus, version, createdAt, deviceId',
+      chronicConditions: 'id, patientId, conditionName, severity, syncStatus, version, createdAt, deviceId',
+      referrals: 'id, patientId, urgency, status, referralFacility, syncStatus, version, createdAt, deviceId',
+      followUps: 'id, patientId, scheduledDate, visitType, priority, isCompleted, syncStatus, version, createdAt, deviceId',
+      knowledgeArticles: 'id, category, title, language, lastUpdated',
+      syncQueue: '++id, entity, entityId, operation, status, retryCount, idempotencyKey, createdAt, lastAttempt',
+      syncLogs: '++id, status, itemsSynced, itemsFailed, durationMs, timestamp',
+      auditLogs: '++id, entity, entityId, action, performedBy, timestamp',
+      assessments: 'id, patientId, syncStatus, createdAt',
+      reminders: 'id, patientId, syncStatus, scheduledDate',
+      assistantHistory: '++id, role, text, language, emergencyFlag, timestamp',
+      approvedGuidelines: 'id, category, title, authority, version, reviewDate',
+      healthAlerts: '++id, patientId, alertType, severity, timestamp',
+      knowledgeTranslations: 'id, articleId, language, title',
+      assistantSettings: 'id, mode, activeLanguage',
+      // Telemedicine Stores
+      telemedicineConsultations: 'id, consultationId, patientId, requestedBy, assignedDoctorId, assignedFacilityId, category, priority, status, syncStatus, idempotencyKey, requestedAt, createdAt, updatedAt',
+      telemedicineMessages: 'id, messageId, consultationId, senderId, messageType, deliveryStatus, syncStatus, idempotencyKey, sentAt',
+      telemedicineAttachments: 'id, attachmentId, consultationId, messageId, patientId, fileName, mimeType, syncStatus, createdAt',
+      telemedicineStatusHistory: 'id, consultationId, toStatus, timestamp',
+      telemedicineSyncLogs: '++id, operationId, idempotencyKey, entity, entityId, status, retryCount, timestamp',
+      telemedicineSettings: 'id, updatedAt'
+    }).upgrade(tx => {
+      console.log('[DB] Upgraded to OfflineHealthDB v4 with Offline Telemedicine stores.');
+    });
   }
 }
 

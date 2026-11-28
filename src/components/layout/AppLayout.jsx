@@ -4,6 +4,7 @@ import Sidebar from './Sidebar';
 import Header from './Header';
 import { useAuth } from '../../context/AuthContext';
 import Login from '../../pages/Login';
+import FloatingChatbot from '../assistant/FloatingChatbot';
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -28,6 +29,9 @@ export default function AppLayout() {
           <Outlet />
         </main>
       </div>
+
+      {/* Global Floating Health Chatbot */}
+      <FloatingChatbot />
     </div>
   );
 }

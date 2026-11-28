@@ -315,6 +315,19 @@ async function runTests() {
     `Returned summary via ${docAuthRes.body.analysis?.provider}`
   );
 
+  // TEST 22: Hybrid Chatbot Endpoint (Auth + Validation + Safe Response)
+  const chatUnauthRes = await request('POST', '/api/assistant/chat', { message: 'What are pregnancy danger signs?' });
+  const chatAuthRes = await request('POST', '/api/assistant/chat', {
+    message: 'What are pregnancy danger signs?',
+    language: 'en'
+  }, { authorization: `Bearer ${ashaToken}` });
+  assert(
+    'TEST-22',
+    'AI Chatbot Endpoint (POST /api/assistant/chat)',
+    chatUnauthRes.status === 401 && chatAuthRes.status === 200 && chatAuthRes.body.success === true && typeof chatAuthRes.body.reply === 'string',
+    'Chatbot endpoint authenticated and returned valid schema'
+  );
+
   if (server) server.close();
 
   console.log('===============================================================');

@@ -12,6 +12,7 @@ import clinicalRoutes from './routes/clinicalRoutes.js';
 import syncRoutes from './routes/syncRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
 import fhirRoutes from './routes/fhirRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 
 const app = express();
 
@@ -48,6 +49,7 @@ app.use('/api', clinicalRoutes);
 app.use('/api/sync', syncRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/fhir', fhirRoutes);
+app.use('/api/chat', chatRoutes);
 
 // 404 Handler
 app.use('*', (req, res) => {

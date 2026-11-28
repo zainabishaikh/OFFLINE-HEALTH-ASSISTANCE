@@ -1,0 +1,79 @@
+{
+  "app": {
+    "name": "OFFLINE HEALTH",
+    "subtitle": "Rural Healthcare Assistance",
+    "tagline": "Healthcare Access, Even Without Internet."
+  },
+  "nav": {
+    "clinicalServices": "Clinical Services",
+    "careCoordination": "Care Coordination",
+    "knowledgeAnalytics": "Knowledge & AI",
+    "dashboard": "Dashboard",
+    "patients": "Patient Management",
+    "assessments": "Health Assessments",
+    "maternal": "Maternal Healthcare",
+    "child": "Child Healthcare",
+    "chronic": "Chronic Disease Monitoring",
+    "referrals": "Referral Management",
+    "followups": "Follow-up Management",
+    "assistant": "AI Health Assistant",
+    "knowledge": "Medical Knowledge Centre",
+    "reports": "Reports & Analytics",
+    "sync": "Synchronization Centre"
+  },
+  "status": {
+    "online": "Network Connected",
+    "offline": "Offline Mode (Local-First)",
+    "synced": "Cloud Synced",
+    "pending": "Pending Sync",
+    "failed": "Sync Failed",
+    "conflict": "Conflict Review"
+  },
+  "common": {
+    "registerPatient": "Register Patient",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "edit": "Edit Details",
+    "delete": "Delete Record",
+    "search": "Search...",
+    "syncNow": "Sync Now",
+    "viewProfile": "View Profile",
+    "close": "Close",
+    "back": "Back to Dashboard",
+    "actions": "Actions",
+    "all": "All",
+    "reset": "Reset Filters",
+    "age": "Age",
+    "gender": "Gender",
+    "village": "Village Hamlet",
+    "phone": "Phone",
+    "riskLevel": "Risk Level",
+    "bloodGroup": "Blood Group"
+  },
+  "dashboard": {
+    "greeting": "Namaste",
+    "totalPatients": "Total Registered Patients",
+    "todayVisits": "Today's Field Visits",
+    "maternalCare": "Maternal Care (ANC)",
+    "childrenMonitored": "Children Monitored (0-5y)",
+    "highRisk": "Critical Warnings",
+    "syncQueue": "Local Sync Queue",
+    "quickActions": "Quick Action Center",
+    "todaySchedule": "Today's Field Appointments & Home Visits",
+    "criticalAlerts": "Critical Warning Alerts",
+    "recentActivity": "Recent Clinical Log (Stored Offline)"
+  },
+  "assistant": {
+    "title": "OFFLINE HEALTH ASSISTANT",
+    "tagline": "Your Offline Healthcare Knowledge Companion",
+    "placeholder": "Ask a health question in English, ಕನ್ನಡ, or हिन्दी...",
+    "send": "Ask Assistant",
+    "clearChat": "Clear Conversation",
+    "suggestedTitle": "Suggested Healthcare Queries",
+    "offlineNotice": "Offline Knowledge Engine active. Deterministic responses based on approved guidelines.",
+    "disclaimer": "Educational & decision-support only. Does not replace a qualified doctor or provide definitive medical diagnoses. In emergencies, call 108 immediately.",
+    "sourcesTitle": "Verified Sources & Guidelines",
+    "emergencyEscalation": "EMERGENCY ESCALATION REQUIRED",
+    "unsupportedReply": "I could not find verified National Health Mission or WHO guidelines matching this specific query in the local offline database. Please refer the patient to the Primary Health Centre Medical Officer for clinical examination."
+  }
+}

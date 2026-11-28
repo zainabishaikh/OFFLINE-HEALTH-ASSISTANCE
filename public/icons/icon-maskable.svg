@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0f766e"/>
+  <circle cx="256" cy="256" r="210" fill="#115e59"/>
+  <!-- Medical Cross -->
+  <rect x="220" y="126" width="72" height="260" rx="16" fill="#ffffff"/>
+  <rect x="126" y="220" width="260" height="72" rx="16" fill="#ffffff"/>
+  <path d="M170 256 L206 256 L230 206 L260 306 L284 240 L302 256 L342 256" fill="none" stroke="#0f766e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

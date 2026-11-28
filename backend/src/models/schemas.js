@@ -412,6 +412,89 @@ export const FHIRServerConfigSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 }, { strict: false });
 
+// 24. HealthMate Chat Conversation Schema
+export const ChatConversationSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  conversationId: { type: String, required: true, index: true },
+  userId: { type: String, required: true, index: true },
+  title: { type: String, default: 'New Conversation' },
+  language: { type: String, default: 'en' },
+  contextModule: { type: String, default: 'general' },
+  selectedPatientId: String,
+  isArchived: { type: Boolean, default: false },
+  createdAt: { type: Date, default: Date.now, index: true },
+  updatedAt: { type: Date, default: Date.now }
+}, { strict: false });
+
+// 25. HealthMate Chat Message Schema
+export const ChatMessageSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  messageId: { type: String, required: true, index: true },
+  conversationId: { type: String, required: true, index: true },
+  userId: { type: String, required: true, index: true },
+  sender: { type: String, enum: ['user', 'assistant', 'system'], default: 'user' },
+  content: { type: String, required: true },
+  responseMode: { type: String, enum: ['offline_rag', 'online_ai', 'system'], default: 'offline_rag' },
+  sourceReferences: [mongoose.Schema.Types.Mixed],
+  emergencyFlag: { type: Boolean, default: false },
+  contextModule: String,
+  patientContext: mongoose.Schema.Types.Mixed,
+  feedbackStatus: { type: String, enum: ['helpful', 'not_helpful', null], default: null },
+  feedbackComment: String,
+  createdAt: { type: Date, default: Date.now, index: true }
+}, { strict: false });
+
+// 26. HealthMate Knowledge Document Schema (All 17 Categories)
+export const KnowledgeDocumentSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  documentId: { type: String, required: true, index: true },
+  title: { type: String, required: true },
+  category: { type: String, required: true, index: true },
+  language: { type: String, default: 'en', index: true },
+  content: { type: String, required: true },
+  summary: String,
+  keywords: [String],
+  source: { type: String, default: 'National Health Mission (NHM)' },
+  authority: { type: String, default: 'Ministry of Health and Family Welfare (MoHFW)' },
+  publicationDate: String,
+  reviewDate: String,
+  version: { type: String, default: 'v1.0' },
+  approvalStatus: { type: String, enum: ['approved', 'draft', 'archived'], default: 'approved', index: true },
+  emergency: { type: Boolean, default: false },
+  createdBy: String,
+  lastUpdatedBy: String,
+  updatedAt: { type: Date, default: Date.now }
+}, { strict: false });
+
+// 27. HealthMate Chat Feedback Schema
+export const ChatFeedbackSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  messageId: { type: String, required: true, index: true },
+  conversationId: { type: String, required: true, index: true },
+  userId: { type: String, required: true, index: true },
+  rating: { type: String, enum: ['helpful', 'unhelpful'], required: true },
+  category: { type: String, enum: ['helpful', 'incorrect', 'missing', 'inappropriate', 'other'], default: 'other' },
+  comment: String,
+  status: { type: String, default: 'pending' },
+  submittedAt: { type: Date, default: Date.now, index: true },
+  reviewedBy: String
+}, { strict: false });
+
+// 28. HealthMate Chat Usage & Analytics Schema
+export const ChatUsageLogSchema = new mongoose.Schema({
+  id: { type: String, required: true, unique: true, index: true },
+  userId: String,
+  conversationId: String,
+  query: String,
+  detectedLanguage: String,
+  mode: { type: String, default: 'offline' },
+  retrievalSuccess: { type: Boolean, default: false },
+  sourcesRetrievedCount: { type: Number, default: 0 },
+  emergencyDetected: { type: Boolean, default: false },
+  responseTimeMs: { type: Number, default: 0 },
+  timestamp: { type: Date, default: Date.now, index: true }
+}, { strict: false });
+
 /**
  * Universal Model Wrapper Factory:
  * Delivers identical Mongoose document interface whether backed by Mongoose or embedded store.
@@ -557,5 +640,11 @@ export const Models = {
   FHIRDocument: createModelWrapper('FHIRDocument', FHIRDocumentSchema, 'fhirDocuments'),
   FHIRImportJob: createModelWrapper('FHIRImportJob', FHIRImportJobSchema, 'fhirImportJobs'),
   FHIRExportJob: createModelWrapper('FHIRExportJob', FHIRExportJobSchema, 'fhirExportJobs'),
-  FHIRServerConfig: createModelWrapper('FHIRServerConfig', FHIRServerConfigSchema, 'fhirServerConfigs')
+  FHIRServerConfig: createModelWrapper('FHIRServerConfig', FHIRServerConfigSchema, 'fhirServerConfigs'),
+  // HealthMate AI Chatbot Models
+  ChatConversation: createModelWrapper('ChatConversation', ChatConversationSchema, 'chatConversations'),
+  ChatMessage: createModelWrapper('ChatMessage', ChatMessageSchema, 'chatMessages'),
+  KnowledgeDocument: createModelWrapper('KnowledgeDocument', KnowledgeDocumentSchema, 'knowledgeDocuments'),
+  ChatFeedback: createModelWrapper('ChatFeedback', ChatFeedbackSchema, 'chatFeedback'),
+  ChatUsageLog: createModelWrapper('ChatUsageLog', ChatUsageLogSchema, 'chatUsageLogs')
 };

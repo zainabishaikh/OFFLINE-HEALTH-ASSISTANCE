@@ -29,7 +29,13 @@ const memoryStore = {
   fhirDocuments: new Map(),
   fhirImportJobs: new Map(),
   fhirExportJobs: new Map(),
-  fhirServerConfigs: new Map()
+  fhirServerConfigs: new Map(),
+  // HealthMate AI Chatbot Stores
+  chatConversations: new Map(),
+  chatMessages: new Map(),
+  chatFeedback: new Map(),
+  chatUsageLogs: new Map(),
+  knowledgeDocuments: new Map()
 };
 
 export async function connectDatabase() {

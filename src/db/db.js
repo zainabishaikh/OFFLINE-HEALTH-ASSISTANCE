@@ -86,6 +86,49 @@ export class OfflineHealthDB extends Dexie {
     }).upgrade(tx => {
       console.log('[DB] Upgraded to OfflineHealthDB v4 with HL7 FHIR R4 Interoperability stores.');
     });
+
+    // Version 5: HealthMate AI Multilingual Chatbot & RAG Knowledge Engine Stores
+    this.version(5).stores({
+      users: 'id, username, role, village, district, createdAt',
+      patients: 'id, patientId, name, gender, age, contactNumber, abhaId, villageHamlet, bloodGroup, riskLevel, category, syncStatus, isDeleted, version, createdAt, updatedAt, deviceId',
+      healthAssessments: 'id, patientId, systolicBp, diastolicBp, pulse, spo2, bloodGlucose, assessedBy, syncStatus, version, createdAt, deviceId',
+      maternalRecords: 'id, patientId, lmp, edd, trimester, status, syncStatus, version, createdAt, deviceId',
+      antenatalVisits: 'id, patientId, maternalRecordId, visitNumber, systolicBp, diastolicBp, weightKg, syncStatus, version, createdAt, deviceId',
+      childRecords: 'id, patientId, motherId, birthWeight, syncStatus, version, createdAt, deviceId',
+      growthRecords: 'id, childId, patientId, ageMonths, weightKg, heightCm, muacCm, syncStatus, version, createdAt, deviceId',
+      immunizations: 'id, childId, patientId, vaccineName, status, dueDate, syncStatus, version, createdAt, deviceId',
+      chronicConditions: 'id, patientId, conditionName, severity, syncStatus, version, createdAt, deviceId',
+      referrals: 'id, patientId, urgency, status, referralFacility, syncStatus, version, createdAt, deviceId',
+      followUps: 'id, patientId, scheduledDate, visitType, priority, isCompleted, syncStatus, version, createdAt, deviceId',
+      knowledgeArticles: 'id, category, title, language, lastUpdated',
+      syncQueue: '++id, entity, entityId, operation, status, retryCount, idempotencyKey, createdAt, lastAttempt',
+      syncLogs: '++id, status, itemsSynced, itemsFailed, durationMs, timestamp',
+      auditLogs: '++id, entity, entityId, action, performedBy, timestamp',
+      assessments: 'id, patientId, syncStatus, createdAt',
+      reminders: 'id, patientId, syncStatus, scheduledDate',
+      assistantHistory: '++id, role, text, language, emergencyFlag, timestamp',
+      approvedGuidelines: 'id, category, title, authority, version, reviewDate',
+      healthAlerts: '++id, patientId, alertType, severity, timestamp',
+      knowledgeTranslations: 'id, articleId, language, title',
+      assistantSettings: 'id, mode, activeLanguage',
+      // FHIR Interoperability Stores
+      fhirResourceMappings: 'id, internalResourceId, internalResourceType, fhirResourceId, fhirResourceType, mappingStatus, verificationStatus, createdAt',
+      fhirExchangeLogs: 'id, exchangeId, direction, resourceType, resourceId, operation, status, timestamp',
+      fhirValidationRecords: 'id, resourceType, resourceId, status, validatedAt',
+      fhirConsentRecords: 'id, patientId, fhirPatientId, consentStatus, consentDate',
+      fhirDocuments: 'id, patientId, documentTitle, documentType, createdDate',
+      fhirImportJobs: 'id, fileName, status, createdAt',
+      fhirExportJobs: 'id, patientId, exportType, createdAt',
+      fhirServerConfigs: 'id, serverName, baseUrl, isActive',
+      // HealthMate AI Chatbot Stores
+      chatConversations: 'id, conversationId, userId, title, language, contextModule, selectedPatientId, updatedAt, createdAt',
+      chatMessages: 'id, messageId, conversationId, userId, sender, emergencyFlag, responseMode, createdAt',
+      knowledgeDocuments: 'id, documentId, category, title, language, approvalStatus, lastUpdated',
+      chatFeedback: 'id, messageId, conversationId, userId, rating, submittedAt',
+      chatUsageLogs: 'id, conversationId, query, detectedLanguage, mode, timestamp'
+    }).upgrade(tx => {
+      console.log('[DB] Upgraded to OfflineHealthDB v5 with HealthMate AI Chatbot stores.');
+    });
   }
 }
 
